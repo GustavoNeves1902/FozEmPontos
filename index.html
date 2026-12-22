@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Foz em Pontos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="stage" id="stage">
+  <header class="top">
+    <p class="title">PONTOS TURÍSTICOS DE FOZ</p>
+  </header>
+  <div class="wrap">
+    <section class="mapbox" aria-label="Mapa">
+      <div id="map" class="map"></div>
+      <div class="badge" id="badge">1 DE 7</div>
+    </section>
+
+    <div class="text">
+      <article class="card" id="card" aria-live="polite">
+        <div class="eyebrow" id="eyebrow">PONTO 1 DE 7</div>
+        <h1 id="name"></h1>
+        <div class="area" id="area"></div>
+        <p id="desc"></p>
+      </article>
+    </div>
+  </div>
+</main>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
