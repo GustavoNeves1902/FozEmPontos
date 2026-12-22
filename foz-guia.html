@@ -265,31 +265,30 @@
 <script>
 {
   // ---------- Fotos ----------
-  // Coloque as fotos de cada ponto em fotos/<pasta>/1.jpg, 2.jpg, 3.jpg...
-  // (a pasta é o campo "fotos" de cada ponto abaixo). Fotos que faltarem são ignoradas.
-  const MAX_FOTOS = 8;
+  // Cada ponto tem "pasta" (dentro de fotos/) e "fotos" (os arquivos dessa pasta, na ordem).
+  // Ao adicionar ou remover uma foto, atualize a lista do ponto aqui embaixo.
 
   // ---------- Pontos turísticos (edite à vontade) ----------
   const PLACES = [
-    { name: "Usina de Itaipu", fotos: "itaipu", ingresso: "https://www.turismoitaipu.com.br/", kind: "Engenharia", lat: -25.4083, lng: -54.5888, zoom: 14,
+    { name: "Usina de Itaipu", pasta: "itaipu", fotos: ["1.jpg", "2.jpg", "3.jpg", "4.jpg"], ingresso: "https://www.turismoitaipu.com.br/", kind: "Engenharia", lat: -25.4083, lng: -54.5888, zoom: 14,
       area: "Norte, no rio Paraná", tip: "Reserve a visita guiada",
       text: "Hidrelétrica binacional do Brasil e do Paraguai. A visita passa pela barragem e pode incluir o Refúgio Biológico e o Ecomuseu." },
-    { name: "Templo Budista", fotos: "templo-budista", kind: "Cultura", lat: -25.4750, lng: -54.5986, zoom: 16,
+    { name: "Templo Budista", pasta: "templo-budista", fotos: ["1.jpg", "2.jpg", "3.jpg", "4.jpg", "5.jpg"], kind: "Cultura", lat: -25.4750, lng: -54.5986, zoom: 16,
       area: "Jardim Califórnia", tip: "Vá no fim da tarde",
       text: "Templo de tradição chinesa com jardins, dezenas de estátuas e uma grande imagem de Buda de frente para o Paraguai." },
-    { name: "Ponte da Amizade", fotos: "ponte-da-amizade", kind: "Fronteira", lat: -25.5092, lng: -54.6015, zoom: 15,
+    { name: "Ponte da Amizade", pasta: "ponte-da-amizade", fotos: ["1.jpg", "2.jpg"], kind: "Fronteira", lat: -25.5092, lng: -54.6015, zoom: 15,
       area: "Divisa com o Paraguai", tip: "Leve documento",
       text: "Liga Foz do Iguaçu a Ciudad del Este sobre o rio Paraná. É o caminho para as compras do lado paraguaio." },
-    { name: "Mesquita Omar Ibn Al-Khattab", fotos: "mesquita", kind: "Cultura", lat: -25.5208, lng: -54.5785, zoom: 16,
+    { name: "Mesquita Omar Ibn Al-Khattab", pasta: "mesquita", fotos: ["1.jpg", "2.jpg", "3.jpg"], kind: "Cultura", lat: -25.5208, lng: -54.5785, zoom: 16,
       area: "Centro", tip: "Confira os horários",
       text: "Mesquita da comunidade árabe da cidade, aberta à visitação em horários definidos. Arquitetura marcada pela cúpula e pelos minaretes." },
-    { name: "Marco das Três Fronteiras", fotos: "marco-tres-fronteiras", ingresso: "https://www.marcodastresfronteiras.com.br/", kind: "Mirante", lat: -25.5926, lng: -54.5895, zoom: 15,
+    { name: "Marco das Três Fronteiras", pasta: "marco-tres-fronteiras", fotos: ["1.jpg", "2.jpg", "3.jpg"], ingresso: "https://www.marcodastresfronteiras.com.br/", kind: "Mirante", lat: -25.5926, lng: -54.5895, zoom: 15,
       area: "Encontro dos rios", tip: "Fique para o pôr do sol",
       text: "No encontro dos rios Paraná e Iguaçu, dá para ver o Paraguai e a Argentina ao mesmo tempo. À noite tem espetáculo de luzes." },
-    { name: "Parque das Aves", fotos: "parque-das-aves", ingresso: "https://www.parquedasaves.com.br/", kind: "Natureza", lat: -25.6136, lng: -54.4831, zoom: 16,
+    { name: "Parque das Aves", pasta: "parque-das-aves", fotos: ["1.jpg", "2.jpg", "3.jpg"], ingresso: "https://www.parquedasaves.com.br/", kind: "Natureza", lat: -25.6136, lng: -54.4831, zoom: 16,
       area: "Rodovia das Cataratas", tip: "Combine com as Cataratas",
       text: "Viveiros de imersão na Mata Atlântica com aves resgatadas, muitas ameaçadas. Fica em frente à entrada do Parque Nacional." },
-    { name: "Cataratas do Iguaçu", fotos: "cataratas", ingresso: "https://cataratasdoiguacu.com.br/", kind: "Natureza", lat: -25.61436, lng: -54.47944, zoom: 16,   // entrada: Centro de Visitantes (25°36'51.7"S 54°28'46.0"W)
+    { name: "Cataratas do Iguaçu", pasta: "cataratas", fotos: ["1.jpg", "3.jpg", "4.jpg"], ingresso: "https://cataratasdoiguacu.com.br/", kind: "Natureza", lat: -25.61436, lng: -54.47944, zoom: 16,   // entrada: Centro de Visitantes (25°36'51.7"S 54°28'46.0"W)
       area: "Entrada do Parque Nacional", tip: "Chegue cedo",
       text: "Conjunto de cerca de 275 quedas na divisa com a Argentina, Patrimônio Natural da Humanidade. A entrada fica em frente ao Parque das Aves; de lá, os ônibus do parque levam até a trilha, que termina na Garganta do Diabo." }
   ];
@@ -309,6 +308,13 @@
   $("total").textContent = "de " + String(PLACES.length).padStart(2, "0");
 
   // ---------- Mostrar um ponto ----------
+  // no celular os botões ficam lá embaixo: ao trocar de ponto, volta ao topo para ver o mapa
+  const phone = matchMedia("(max-width: 820px)");
+  function toTop() {
+    if (phone.matches) window.scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" });
+  }
+  function go(i) { show(i); toTop(); }
+
   function show(i) {
     current = Math.max(0, Math.min(PLACES.length - 1, i));
     const p = PLACES[current];
@@ -487,7 +493,7 @@
     else if (map) flyGoogle({ lat: me.lat, lng: me.lng, zoom: 16 });
   }
 
-  $("meBtn").addEventListener("click", () => locate(true));
+  $("meBtn").addEventListener("click", () => { locate(true); toTop(); });
 
   // se a pessoa já autorizou antes, mostra a bolinha azul sem perguntar de novo
   navigator.permissions?.query({ name: "geolocation" })
@@ -497,12 +503,9 @@
   // ---------- Galeria de fotos ----------
   let gPhotos = [], gi = 0, gOpen = false;
 
-  // testa quais fotos existem na pasta (1.jpg, 2.jpg, ...) e devolve só as que carregaram
-  function findPhotos(folder) {
-    const tries = Array.from({ length: MAX_FOTOS }, (_, k) => `fotos/${folder}/${k + 1}.jpg`);
-    return Promise.all(tries.map((src) => new Promise((ok) => {
-      const im = new Image(); im.onload = () => ok(src); im.onerror = () => ok(null); im.src = src;
-    }))).then((list) => list.filter(Boolean));
+  // monta o caminho de cada foto listada no ponto (sem tentar arquivos que não existem)
+  function photosOf(p) {
+    return (p.fotos || []).map((f) => `fotos/${p.pasta}/${f}`);
   }
 
   function gShow(i) {
@@ -511,7 +514,7 @@
     $("gEmpty").hidden = has;
     if (!has) {
       $("gCount").textContent = "";
-      $("gEmpty").innerHTML = `Ainda não há fotos deste ponto.<br>Coloque as imagens em <code>fotos/${p.fotos}/1.jpg</code>, <code>2.jpg</code>, <code>3.jpg</code>…`;
+      $("gEmpty").innerHTML = `Ainda não há fotos deste ponto.<br>Coloque as imagens em <code>fotos/${p.pasta}/</code> e liste os arquivos no campo <code>fotos</code> do ponto.`;
       return;
     }
     gi = (i + gPhotos.length) % gPhotos.length;
@@ -529,7 +532,7 @@
     $("gClose").focus();
     gPhotos = []; $("gThumbs").innerHTML = ""; $("gCount").textContent = "Carregando…";
     $("gImg").hidden = true; $("gEmpty").hidden = true;
-    gPhotos = await findPhotos(p.fotos);
+    gPhotos = photosOf(p);
     $("gThumbs").innerHTML = gPhotos.map((src, k) =>
       `<button data-k="${k}" aria-label="Foto ${k + 1}"><img src="${src}" alt=""></button>`).join("");
     gShow(0);
@@ -555,10 +558,10 @@
     if (e.key === "ArrowRight") gShow(gi + 1);
   });
 
-  $("prev").addEventListener("click", () => show(current - 1));
-  $("next").addEventListener("click", () => show(current + 1));
+  $("prev").addEventListener("click", () => go(current - 1));
+  $("next").addEventListener("click", () => go(current + 1));
   $("stops").addEventListener("click", (e) => {
-    const b = e.target.closest("button"); if (b) show(+b.dataset.i);
+    const b = e.target.closest("button"); if (b) go(+b.dataset.i);
   });
 }
 </script>
